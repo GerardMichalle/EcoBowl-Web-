@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoBowl</title>
+    <!-- Icono de la página -->
+    <link rel="icon" href="/imglogo/Ecobowl LOGO sin fondo.png" type="image/png">
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Fuente de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+
+    <!--Bootstrap-->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD5K6RW32V"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-RD5K6RW32V');
+    </script>
+</head>
+
+
+
+
+<body>
+
+<!-- HEADER: logo + navegación + botón WhatsApp -->
+<header>
+    <div class="logo">EcoBowl</div>
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#menu">Menú</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn-whatsapp" href="https://wa.me/51950309315">Pedir por WhatsApp</a>
+</header>
+
+
+
+<!-- HERO: video + texto de bienvenida -->
+<section class="hero" id="inicio">
+    <div class="hero-text">
+        <h1>Bienvenido a <span>EcoBowl</span></h1>
+        <p>Comida saludable que nutre tu vida.</p>
+    </div>
+
+    <div class="hero-img">
+        <video autoplay muted loop playsinline preload="auto" width="500" height="500">
+            <source src="/videologo/logo_video.mp4" type="video/mp4">
+            Tu navegador no soporta video.
+        </video>
+    </div>
+
+</section>
+
+<!-- SOBRE NOSOTROS -->
+<section class="about" id="nosotros">
+    <h2>¿Quiénes somos?</h2>
+    <p>
+        EcoBowl es un restaurante virtual creado para ofrecer comida saludable,
+        nutritiva y deliciosa en Trujillo.
+    </p>
+</section>
+
+<!-- SECCIÓN DE BOWLS -->
+<section class="bowls" id="menu">
+    <h2>Nuestros Bowls</h2>
+    <div class="cards">
+
+        <!-- Card Green Bowl -->
+        <div class="card" onclick="mostrarBowl(
+            'Green Bowl',
+            'Atún, pepino, huevo y quinoa',
+            'S/ 18.90',
+            'imglogo/Bolw 1.jpg',
+            'imglogo/Ecobowl LOGO sin fondo.png',
+            'Proteínas: 28g | Carbohidratos: 35g | Grasas: 9g | Calorías: 320 kcal'
+        )">
+            <img src="imglogo/Bolw 1.jpg">
+            <h3>Green Bowl</h3>
+            <p>Atún, pepino, huevo y quinoa.</p>
+        </div>
+
+        <!-- Card Protein Bowl -->
+        <div class="card" onclick="mostrarBowl(
+            'Protein Bowl',
+            'Pollo, ensalada, papa, huevo y brocoli',
+            'S/ 21.90',
+            'imglogo/bolw 2.jpg',
+            'imglogo/Ecobowl LOGO sin fondo.png',
+            'Proteínas: 40g | Carbohidratos: 45g | Grasas: 10g | Calorías: 420 kcal'
+        )">
+            <img src="imglogo/bolw 2.jpg">
+            <h3>Protein Bowl</h3>
+            <p>Pollo, ensalada, papa, huevo y brocoli.</p>
+        </div>
+
+        <!-- Card Fresh Bowl -->
+        <div class="card" onclick="mostrarBowl(
+            'Fresh Bowl',
+            'Pollo, ensalada, papa, huevo y brocoli',
+            'S/ 25.90',
+            'imglogo/Bolw 3.jpg',
+            'imglogo/Ecobowl LOGO sin fondo.png',
+            'Proteínas: 40g | Carbohidratos: 45g | Grasas: 10g | Calorías: 420 kcal'
+        )">
+            <img src="imglogo/Bolw 3.jpg">
+            <h3>Fresh Bowl</h3>
+            <p>Pollo(200g), brocoli, arroz y papa.</p>
+        </div>
+
+    </div>
+    
+</section>
+
+<!-- MODAL DE BOWLS -->
+<div id="modalBowl" class="modal">
+    <div class="modal-content">
+        <!-- Botón cerrar modal -->
+        <span class="close" onclick="cerrarModal()">×</span>
+        <!-- Imagen principal -->
+        <img id="bowlImagen" class="modal-img">
+        <!-- Imagen secundaria / logo -->
+        <img id="subImagen" class="modal-subimg">
+        <!-- Información del bowl -->
+        <h2 id="bowlNombre"></h2>
+        <p id="bowlDescripcion"></p>
+        <h3 id="bowlPrecio"></h3>
+        <p id="bowlNutricion"></p>
+    </div>
+</div>
+
+<!-- SECCIÓN DE PEDIDOS -->
+<section class="order" id="contacto">
+    <h2>Haz tu pedido</h2>
+    <p>Ordena directo por WhatsApp</p>
+    <a href="https://wa.me/51[InsertNum]?text=Hola%20quiero%20pedir%20un%20EcoBowl%20Por%20Favor%20" target="_blank">
+        <button id="pedidoBtn">Pedir por WhatsApp</button>
+    </a> 
+</section>
+
+<!-- SECCIÓN DE RESEÑAS -->
+<section id="reseñas">
+    <h2>Opiniones de nuestros clientes</h2>
+    <form id="formReseña">
+        <input type="text" id="usuario" placeholder="Tu Instagram (@usuario)" required>
+        <textarea id="comentario" placeholder="Escribe tu reseña..." required></textarea>
+        <label>Calificación:</label>
+        <select id="estrellas">
+            <option value="5">⭐⭐⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="1">⭐</option>
+        </select>
+        <button type="submit">Enviar reseña</button>
+    </form>
+    <!-- Lista donde se mostrarán las reseñas -->
+    <div id="listaReseñas" class="reseñas-carrusel"></div>
+</section>
+
+<!-- POPUP DE AGRADECIMIENTO -->
+<div id="popupGracias" class="popup">
+    <div class="popup-contenido">
+        <img src="imglogo/Ecobowl LOGO sin fondo.png" alt="Logo" class="logo">
+        <h3>¡Gracias por tu reseña!</h3>
+        <button onclick="cerrarPopup()">Cerrar</button>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 EcoBowl | Trujillo-Perú</p>
+</footer>
+
+<!-- Métodos de pago -->
+<div class="metodos-pago">
+    <p>Aceptamos pagos con:</p>
+    <img src="imglogo/yape logo.png" alt="Yape" class="pago-logo">
+    <img src="imglogo/plin logo.png" alt="Plin" class="pago-logo">
+</div>
+
+<!-- CONFIGURACIÓN DE FIREBASE -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, addDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  // Configuración de tu proyecto Firebase
+  const firebaseConfig = {
+    apiKey: "AIzaSyCk8cCYVjNt4UMe-lr60VsCTB3Y9H6_68M",
+    authDomain: "ecobowl-2efd4.firebaseapp.com",
+    projectId: "ecobowl-2efd4",
+    storageBucket: "ecobowl-2efd4.firebasestorage.app",
+    messagingSenderId: "770092097730",
+    appId: "1:770092097730:web:caf9480eda8988e0c19b5b",
+    measurementId: "G-T1TRFWNPLK"
+  };
+
+  // Inicializa Firebase
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Hace que db y funciones de Firestore sean accesibles globalmente
+  window.db = db;
+  window.addDoc = addDoc;
+  window.collection = collection;
+  window.getDocs = getDocs;
+</script>
+
+<!-- Tu script principal -->
+<script src="/scrip.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+</body>
+</html>

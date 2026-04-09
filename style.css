@@ -1,0 +1,437 @@
+/* RESET Y CONFIGURACIÓN GLOBAL */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box; /* Asegura que padding y border no aumenten el width/height */
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior: smooth; /* Desplazamiento suave al hacer click en anclas */
+}
+
+img{
+    max-width:100%;
+    height:auto;
+    display:block;
+}
+
+/* VARIABLES DE COLOR */
+:root{
+    --verde:#2ecc71;
+    --verde-oscuro:#27ae60;
+    --gris:#f5f5f5;
+}
+
+/* HEADER: logo, navegación y botón */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:white;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    flex-wrap:wrap; /* Permite que en pantallas pequeñas se acomode */
+}
+
+.logo{
+    font-size:28px;
+    font-weight:600;
+    color:var(--verde-oscuro);
+}
+
+nav{
+    display:flex;
+    flex-wrap:wrap;
+}
+
+nav a{
+    margin:10px 15px;
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+}
+
+nav a:hover{
+    color:var(--verde);
+}
+
+.btn-whatsapp{
+    background:var(--verde);
+    color:white;
+    padding:10px 18px;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.btn-whatsapp:hover{
+    background:var(--verde-oscuro);
+}
+
+/* HERO: video y texto de bienvenida */
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:80px 8%;
+    background:var(--gris);
+    gap:40px;
+}
+
+.hero-text h1{
+    font-size:50px;
+    margin-bottom:10px;
+}
+
+.hero-text span{
+    color:var(--verde);
+}
+
+.hero-text p{
+    font-size:20px;
+    color:#555;
+}
+
+.hero-img{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.hero-img video{
+    width:100%;
+    max-width:500px;
+    aspect-ratio:16/9;
+    border-radius:40px;
+    object-fit:cover;
+}
+
+/* ABOUT */
+.about{
+    text-align:center;
+    padding:80px 10%;
+}
+
+.about h2{
+    font-size:35px;
+    margin-bottom:20px;
+    color:var(--verde-oscuro);
+}
+
+.about p{
+    font-size:18px;
+    color:#555;
+    max-width:700px;
+    margin:auto;
+}
+
+/* BOWLS */
+.bowls{
+    padding:80px 8%;
+    background:var(--gris);
+    text-align:center;
+}
+
+.bowls h2{
+    font-size:35px;
+    margin-bottom:40px;
+}
+
+.cards{
+    display:flex;
+    gap:30px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    width:350px;
+    padding:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    border-radius:18px;
+}
+
+.card h3{
+    margin-top:15px;
+    color:var(--verde-oscuro);
+}
+
+.card p{
+    color:#666;
+}
+
+/* ORDER */
+.order{
+    text-align:center;
+    padding:80px 10%;
+}
+
+.order h2{
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.order p{
+    margin-bottom:20px;
+}
+
+#pedidoBtn{
+    background:var(--verde);
+    color:white;
+    border:none;
+    padding:15px 30px;
+    font-size:18px;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#pedidoBtn:hover{
+    background:var(--verde-oscuro);
+}
+
+/* FOOTER */
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* MÉDIAS: TABLETS */
+@media (max-width:1024px){
+.hero{
+    flex-direction:column;
+    text-align:center;
+}
+.hero-text h1{
+    font-size:40px;
+}
+.hero-img img{
+    margin-top:30px;
+    max-width:350px;
+}
+}
+
+/* MÉDIAS: MÓVILES */
+@media (max-width:768px){
+header{
+    flex-direction:column;
+    gap:10px;
+}
+nav{
+    justify-content:center;
+}
+.hero{
+    padding:60px 6%;
+}
+.hero-text h1{
+    font-size:32px;
+}
+.hero-text p{
+    font-size:18px;
+}
+.hero-img video{
+    max-width:320px;
+}
+.card{
+    width:100%;
+    max-width:320px;
+}
+.about{
+    padding:60px 8%;
+}
+.bowls{
+    padding:60px 6%;
+}
+.order{
+    padding:60px 8%;
+}
+}
+
+/* MOVILES PEQUEÑOS */
+@media (max-width:480px){
+.hero-text h1{
+    font-size:26px;
+}
+.hero-text p{
+    font-size:16px;
+}
+.logo{
+    font-size:24px;
+}
+.btn-whatsapp{
+    padding:8px 16px;
+    font-size:14px;
+}
+#pedidoBtn{
+    font-size:16px;
+    padding:12px 25px;
+}
+}
+
+/* MODAL DE BOWLS */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    background:white;
+    padding:30px;
+    text-align:center;
+    width:90%;
+    max-width: 300px;
+    border-width: 15px;
+    
+}
+
+.close{
+    float:right;
+    font-size:25px;
+    cursor:pointer;
+}
+
+.modal-img{
+    width:100%;
+    max-width:250px;
+    border-radius:20px;
+    margin-bottom:15px;
+}
+
+.modal-subimg{
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    display: block;
+    margin: 5px auto;
+}
+
+/* MÉTODOS DE PAGO */
+.metodos-pago{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+    background: #f5f5f5;
+}
+
+.pago-logo{
+    width: 70px;
+}
+
+/* RESEÑAS */
+#reseñas {
+  padding: 40px;
+  background: #f9f9f9;
+  text-align: center;
+}
+
+#formReseña {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 400px;
+  margin: auto;
+}
+
+#formReseña input,
+#formReseña textarea,
+#formReseña select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+#formReseña button {
+  background: #2ecc71;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* CARD DE RESEÑA */
+.reseña {
+  background: white;
+  margin: 15px auto;
+  padding: 15px;
+  border-radius: 10px;
+  max-width: 400px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* POPUP DE AGRADECIMIENTO */
+.popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-contenido {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.logo {
+  width: 80px;
+  height: 80px;
+  display: block;
+  margin: 0 auto 10px auto; /* Centrar logo en popup */
+}
+
+.popup-contenido button {
+  background: transparent;
+  border: 2px solid #ff4d6d;
+  color: #ff4d6d;
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.popup-contenido button:hover {
+  background: #ff4d6d;
+  color: white;
+}
+.reseñas-carrusel {
+  display: flex;             /* Alinea las reseñas en fila */
+  gap: 20px;                 /* Espacio entre ellas */
+  overflow-x: auto;          /* Permite scroll horizontal */
+  scroll-behavior: smooth;   /* Desplazamiento suave */
+  padding: 20px;
+}
+
+.reseñas-carrusel::-webkit-scrollbar {
+  display: none;             /* Oculta la barra de scroll */
+}
